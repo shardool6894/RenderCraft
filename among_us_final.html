@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Among Us–Space Scene</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 0, 150, 0.3), transparent 40%),
+                radial-gradient(circle at 75% 60%, rgba(0, 120, 255, 0.3), transparent 40%),
+                linear-gradient(to bottom, #050510, #0b0b2a, #140a2d, #000000);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+
+            background-image:
+                radial-gradient(2px 2px at 10% 20%, white, transparent),
+                radial-gradient(1.5px 1.5px at 30% 70%, white, transparent),
+                radial-gradient(1.8px 1.8px at 50% 40%, white, transparent),
+                radial-gradient(2px 2px at 70% 80%, white, transparent),
+                radial-gradient(1.5px 1.5px at 85% 25%, white, transparent),
+                radial-gradient(2px 2px at 60% 10%, white, transparent),
+                radial-gradient(1.2px 1.2px at 15% 85%, white, transparent),
+                radial-gradient(1.7px 1.7px at 40% 15%, white, transparent),
+                radial-gradient(2px 2px at 90% 60%, white, transparent);
+                
+            animation-name: twinkle;
+            animation-duration: 3s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+
+            /* animation: twinkle 3s infnite alternate; */
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+
+
+        /* ===== ICONIC HEADING ===== */
+        .title {
+            font-family: "Comic Sans MS", "Segoe Print", cursive;
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: white;
+            text-shadow:
+                5px 5px 0 #000,
+                0 0 12px rgba(255, 255, 255, 0.6);
+        }
+
+        .title-wrap {
+            width: 100%;
+            padding: 30px 0;
+            display: flex;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 10% 30%, #fff 1px, transparent 2px),
+                radial-gradient(circle at 40% 70%, #fff 1px, transparent 2px),
+                radial-gradient(circle at 70% 20%, #fff 1px, transparent 2px),
+                radial-gradient(circle at 85% 60%, #fff 1px, transparent 2px),
+                #000;
+            background-size: 200px 200px;
+        }
+
+        .scene {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .crewmate {
+            position: relative;
+            width: 220px;
+            height: 320px;
+        }
+
+        .body {
+            position: absolute;
+            width: 160px;
+            height: 220px;
+            border-radius: 80px 80px 50px 50px;
+            left: 30px;
+            top: 20px;
+            box-shadow:
+                inset -10px -15px 0 rgba(0, 0, 0, 0.18),
+                inset 10px 10px 0 rgba(255, 255, 255, 0.08);
+            z-index: 0;
+        }
+
+        /* BACKPACK */
+        .backpack {
+            position: absolute;
+            width: 60px;
+            height: 140px;
+            border-radius: 30px;
+            top: 60px;
+            box-shadow: inset -6px -10px 0 rgba(0, 0, 0, 0.15);
+            z-index: 3;
+        }
+
+        /* VISOR */
+        .visor {
+            position: absolute;
+            width: 110px;
+            height: 70px;
+            background: #8ecae6;
+            border-radius: 40px;
+            top: 60px;
+            box-shadow: inset -6px -6px 0 rgba(0, 0, 0, 0.15);
+            z-index: 1;
+        }
+
+        .visor::before {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            top: 10px;
+            left: 10px;
+        }
+
+        .legs {
+            position: absolute;
+            width: 140px;
+            height: 55px;
+            top: 215px;
+            left: 40px;
+            display: flex;
+            justify-content: space-between;
+            z-index: -1;
+        }
+
+        .leg {
+            width: 60px;
+            height: 55px;
+            border-radius: 0 0 18px 18px;
+            box-shadow: inset -5px -6px 0 rgba(0, 0, 0, 0.18);
+        }
+
+        .leg.left {
+            margin-right: 10px;
+        }
+
+        /* SKINS */
+        .red .body,
+        .red .leg {
+            background: #e63946;
+        }
+
+        .red .backpack {
+            background: #c72d3b;
+            left: -20px;
+        }
+
+        .red .visor {
+            left: 70px;
+        }
+
+        .blue .body,
+        .blue .leg {
+            background: #3a86ff;
+        }
+
+        .blue .backpack {
+            background: #2f6dd1;
+            right: -20px;
+        }
+
+        .blue .visor {
+            left: 40px;
+        }
+
+        .green .body,
+        .green .leg {
+            background: #2ec4b6;
+        }
+
+        .green .backpack {
+            background: #239d91;
+            left: -20px;
+        }
+
+        .green .visor {
+            left: 80px;
+        }
+
+        /* HAT */
+        .hat {
+            position: absolute;
+            top: -10px;
+            left: 55px;
+            width: 110px;
+            height: 20px;
+            background: #6b4f2c;
+            border-radius: 20px;
+        }
+
+        .hat::before {
+            content: "";
+            position: absolute;
+            width: 70px;
+            height: 30px;
+            background: #7a5a32;
+            top: -22px;
+            left: 20px;
+            border-radius: 15px 15px 8px 8px;
+        }
+
+        .hat-svg {
+            position: absolute;
+            width: 120px;
+            top: -15px;
+            left: 45px;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .body {
+            background-color: pink;
+        }
+
+        /* .visor { border-radius: 0px; } */
+    </style>
+</head>
+
+<body>
+
+    <div class="title-wrap">
+        <div class="title">AMONG&nbsp;US</div>
+    </div>
+
+    <div class="scene">
+
+        <div class="crewmate red">
+            <div class="crewmate red"> <!-- nested duplicate intentionally -->
+
+                <!-- EGG HAT -->
+                <svg class="hat-svg" viewBox="0 0 120 80">
+                    <path d="M20 40 
+                 Q10 20 40 15
+                 Q70 5 95 20
+                 Q115 30 105 55 
+                 Q90 75 55 70 
+                 Q30 65 20 40 Z" fill="#fff8e7" />
+                    <circle cx="65" cy="40" r="15" fill="#ffb703" />
+                </svg>
+
+                <div class="backpack"></div>
+                <div class="body"></div>
+                <div class="visor"></div>
+                <div class="legs">
+                    <div class="leg left"></div>
+                    <div class="leg right"></div>
+                </div>
+            </div>
+
+            <div class="backpack"></div>
+            <div class="body"></div>
+            <div class="visor"></div>
+            <div class="legs">
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+        </div>
+
+        <div class="crewmate blue">
+            <div class="backpack"></div>
+            <div class="body"></div>
+            <div class="visor"></div>
+            <div class="legs">
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+        </div>
+
+        <div class="crewmate green">
+            <div class="backpack"></div>
+            <div class="body"></div>
+            <div class="visor"></div>
+            <div class="legs">
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
