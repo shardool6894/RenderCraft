@@ -13,7 +13,8 @@ Welcome to the repository for my college event project! This collection showcase
 Since these projects are built with standard web technologies, no installation or build process is required! 
 
 1. Clone or download this repository to your local machine.
-2. Double-click any of the `.html` files (e.g., `among-us.html`, `creeper.html`, or `doraemon.html`) to open them in your default web browser.
+2. Double-click any of the `.html` files (e.g., `among_us_mixed.html`, `creeper_mixed.html`, or `doraemon_mixed.html`) to open them in your default web browser.
+3. Completed solution files are included in this repository. You can open them to compare your code and review your fixes.
 
 ## Technologies Used
 
